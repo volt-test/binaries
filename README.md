@@ -1,48 +1,39 @@
 # VoltTest Binaries
 
-This repository houses the pre-compiled binaries for the VoltTest Engine. These binaries are automatically published when new versions are released and are used by the [VoltTest PHP SDK](https://github.com/volt-test/php-sdk) to perform load testing.
+Pre-compiled binaries of the VoltTest engine, the command-line program that runs VoltTest load tests.
 
-## Overview
+Most people don't need to download anything from here: the [VoltTest PHP SDK](https://github.com/volt-test/php-sdk) downloads the version it needs the first time you run a test. See the [PHP SDK documentation](https://php.volt-test.com).
 
-The binaries in this repository are:
-- Automatically built and published from the source code
-- Cross-platform compatible (Windows, Linux, macOS)
-- Versioned using semantic versioning
-- Compressed using UPX for optimal size
+## Platforms
 
-## Supported Platforms
+| Platform | File |
+|---|---|
+| Linux, AMD64 | `volt-test-linux-amd64` |
+| Linux, ARM64 | `volt-test-linux-arm64` (from v1.0.0) |
+| macOS, Apple silicon | `volt-test-darwin-arm64` |
+| macOS, Intel | `volt-test-darwin-amd64` |
+| Windows, AMD64 | `volt-test-windows-amd64.exe` |
 
-- Linux (AMD64)
-- macOS (AMD64, ARM64)
-- Windows (AMD64)
+## Downloading a binary yourself
 
-## Usage
+Pick a version on the [releases page](https://github.com/volt-test/binaries/releases). On macOS and Linux, make the file executable after the download:
 
-These binaries are not meant to be downloaded directly. They are automatically downloaded and managed by the VoltTest. To use VoltTest, please refer to the [PHP SDK documentation](https://php.volt-test.com).
+```sh
+curl -fL -o volt-test https://github.com/volt-test/binaries/releases/download/v2.0.0-preview.1/volt-test-darwin-arm64
+chmod +x volt-test
+./volt-test --version
+```
 
-## Binary Naming Convention
+The binaries are not code-signed or notarized yet, so macOS can block a file downloaded with a browser, and Windows can show a warning. On macOS, download with `curl` as above.
 
-The binaries follow this naming convention:
-- Linux: `volt-test-linux-amd64`
-- macOS Intel: `volt-test-darwin-amd64`
-- macOS Apple Silicon: `volt-test-darwin-arm64`
-- Windows: `volt-test-windows-amd64.exe`
+To check a download, compare its SHA-256 with the digest GitHub shows next to the file on the release page, from v1.1.0 on (`shasum -a 256 volt-test` on macOS, `sha256sum volt-test` on Linux).
 
-## Security
+## Previews
 
-All binaries are:
-- Built in a controlled CI environment
-- Automatically signed and verified
-- Distributed through GitHub Releases
-- Downloaded via HTTPS with certificate validation
+Releases marked **Pre-release**, such as `v2.0.0-preview.1`, are for trying the next version. They are not for production use, and their formats can change before the final release. The PHP SDK 1.x does not download them.
 
-## Questions or Issues?
+[Running the engine](https://github.com/volt-test/contract/blob/main/docs/running-the-engine.md) describes how to start the 2.0 preview, what it writes and its exit codes.
 
-If you encounter any issues:
-1. First, check if you're using the latest version of the PHP SDK
-2. If the problem persists, please open an issue in the [PHP SDK repository](https://github.com/volt-test/php-sdk/issues)
-3. Include your platform details and SDK version in any bug reports
+## Questions or issues
 
-## Note
-
-This is an automatically maintained repository. Please do not submit pull requests or create issues here. Instead, use the [PHP SDK repository](https://github.com/volt-test/php-sdk) for all development-related activities.
+Open an issue in the [PHP SDK repository](https://github.com/volt-test/php-sdk/issues) with your platform, the engine version and, if you use it, the SDK version. This repository only holds releases, so please don't open issues or pull requests here.
